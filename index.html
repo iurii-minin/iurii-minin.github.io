@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Стартовая страница для входа в веб-терминал Ubuntu.">
+  <meta name="theme-color" content="#111a24">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Терминал Ubuntu</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="launcher">
+    <header class="launcher-header">
+      <span class="mark" aria-hidden="true">&gt;_</span>
+      <h1>Терминал Ubuntu</h1>
+      <p>Откройте веб-терминал компьютера в своей локальной сети.</p>
+    </header>
+
+    <section class="panel" id="settings" aria-label="Настройка адреса" hidden>
+      <form id="address-form" method="post" novalidate>
+        <label for="address">HTTPS-адрес терминала</label>
+        <p class="hint" id="address-hint">Укажите адрес, заданный при настройке веб-терминала.</p>
+        <input id="address" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+               spellcheck="false" maxlength="2048" placeholder="https://…" required
+               aria-describedby="address-hint address-error">
+        <p class="error" id="address-error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="primary" type="submit">Сохранить адрес</button>
+          <button class="secondary" id="cancel" type="button" hidden>Отмена</button>
+        </div>
+      </form>
+      <p class="footnote">Адрес сохраняется только в этом браузере.</p>
+    </section>
+
+    <section class="panel" id="saved" aria-label="Подключение к терминалу" hidden>
+      <p class="target-label">Ваш адрес</p>
+      <p class="target" id="saved-address"></p>
+      <div class="actions">
+        <a class="primary" id="open-terminal" rel="noreferrer">Открыть терминал</a>
+        <button class="secondary" id="change" type="button">Изменить адрес</button>
+      </div>
+      <p class="footnote">Вход выполняется на странице терминала.</p>
+      <p class="footnote" id="storage-note" role="status" hidden></p>
+    </section>
+
+    <noscript><p class="panel">Включите JavaScript, чтобы сохранить адрес терминала в браузере.</p></noscript>
+  </main>
+</body>
+</html>
