@@ -62,7 +62,7 @@ function showLauncher(focus = false) {
   target.textContent = address;
   openTerminal.href = address;
   storageNote.hidden = storedInBrowser;
-  storageNote.textContent = storedInBrowser ? "" : "Настройки браузера позволяют сохранить этот адрес только на время открытой вкладки.";
+  storageNote.textContent = storedInBrowser ? "" : "Адрес сохранён на время открытой вкладки.";
   if (focus) openTerminal.focus();
 }
 
